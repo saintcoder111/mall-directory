@@ -25,8 +25,9 @@
   const stage = root.querySelector('.stage');
   const info = root.querySelector('output');
   const buttons = [...root.querySelectorAll('button[data-floor]')];
-  const outline = 'M8 12H281V4H382V29H524V87H640V285H394V294H269V285H8Z';
-  const perimeter = [[8, 12], [281, 12], [281, 4], [382, 4], [382, 29], [524, 29], [524, 87], [640, 87], [640, 285], [394, 285], [394, 294], [269, 294], [269, 285], [8, 285], [8, 12]];
+  const outline = 'M8 12H281V4H382V29H524V87H640V285H394V300H269V285H8Z';
+  const pocket = { x: 331.5, y: 296.5 };
+  const perimeter = [[8, 12], [281, 12], [281, 4], [382, 4], [382, 29], [524, 29], [524, 87], [640, 87], [640, 285], [394, 285], [394, 300], [269, 300], [269, 285], [8, 285], [8, 12]];
   const FLOOR_H = 38;
   let floor = 0;
 
@@ -56,7 +57,7 @@
     layer.innerHTML = `<svg viewBox="0 0 648 300" aria-hidden="true">
       <path class="shell" d="${outline}"/>
       <path class="hall" d="M22 149H620"/>
-      <text class="hall-label" x="22" y="126" text-anchor="start">Галерея</text>
+      <text class="hall-label hall-outside" x="-16" y="150" text-anchor="middle" transform="rotate(-90 -16 150)">Галерея</text>
       <text class="hall-label" x="572" y="124" text-anchor="middle">Атриум</text>
       <path class="atrium" d="M533 134H611V164H533Z"/>
       <ellipse class="atrium-core" cx="320" cy="149" rx="33" ry="17"/>
@@ -85,7 +86,7 @@
       wall.style.top = `${(y / 300) * 100}%`;
       wall.style.width = `${(len / 648) * 100}%`;
       wall.style.transform = `rotateZ(${angle}rad) rotateX(-90deg)`;
-      if (t === 0 && i === 12) {
+      if (t === 0 && i === 10) {
         const door = document.createElement('div');
         door.className = 'door';
         door.innerHTML = '<i></i><i></i><i></i>';
@@ -107,11 +108,10 @@
     <ellipse class="skylight" cx="320" cy="149" rx="76" ry="52"/>
     <ellipse class="skylight-ring" cx="320" cy="149" rx="50" ry="33"/>
     <path class="roof-ribs" d="M320 97V201M244 149H396M266 112L374 186M266 186L374 112"/>
-    <path class="parapet" d="M8 12H281V4H382V29H524V87H640V285H394V294H269V285H8Z"/>
-    <path class="roof-edge" d="M8 12H281V4H382V29H524V87H640V87V285H394V294H269V294V285H8Z"/>
-    <path class="entrance-roof" d="M232 296H306V309H232Z"/>
+    <path class="parapet" d="${outline}"/>
+    <path class="roof-edge" d="${outline}"/>
     <circle cx="320" cy="149" r="4" fill="var(--accent)"/>
-    <text class="roof-sign" x="384" y="271" text-anchor="middle">Синий пролёт</text>
+    <text class="roof-sign" x="${pocket.x}" y="${pocket.y}" text-anchor="middle">Синий пролёт</text>
   </svg>`);
 
   // --- управление ---
