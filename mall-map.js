@@ -27,15 +27,14 @@
   const buttons = [...root.querySelectorAll('button[data-floor]')];
   const outline = 'M8 12H281V4H382V29H524V87H640V285H394V294H269V285H8Z';
   const perimeter = [[8, 12], [281, 12], [281, 4], [382, 4], [382, 29], [524, 29], [524, 87], [640, 87], [640, 285], [394, 285], [394, 294], [269, 294], [269, 285], [8, 285], [8, 12]];
-  const FLOOR_H = 44;
-  const WALL_H = FLOOR_H * 3;
-  const ROOF_Z = WALL_H;
+  const FLOOR_H = 38;
   let floor = 0;
 
   // --- планы трёх этажей ---
   for (let f = 1; f <= 3; f++) {
     const layer = document.createElement('div');
     layer.className = 'layer';
+    layer.dataset.floor = String(f);
     layer.style.setProperty('--z', `${(f - 1) * FLOOR_H}px`);
     const rooms = plans[f - 1];
     const units = rooms.map(([x, y, w, h], i) => {
@@ -63,7 +62,7 @@
     scene.append(layer);
   }
 
-  // --- стеклянный корпус: стены в три этажа, вывеска, вход ---
+  // --- здание снаружи: цоколь, стеклянные стены, вывеска, вход, крыша ---
   const exterior = document.createElement('div');
   exterior.className = 'exterior';
   exterior.setAttribute('aria-hidden', 'true');
@@ -75,29 +74,28 @@
     const len = Math.hypot(u - x, v - y);
     const angle = Math.atan2(v - y, u - x);
     const vertical = Math.abs(v - y) > Math.abs(u - x);
-    const wall = document.createElement('div');
-    wall.className = 'face-wall' + (vertical ? ' side' : '');
-    wall.style.left = `${(x / 648) * 100}%`;
-    wall.style.top = `${(y / 300) * 100}%`;
-    wall.style.width = `${(len / 648) * 100}%`;
-    wall.style.height = `${WALL_H}px`;
-    wall.style.transform = `translateZ(${ROOF_Z}px) rotateZ(${angle}rad) rotateX(-90deg)`;
-    if (i === 0) {
-      const sign = document.createElement('span');
-      sign.className = 'sign';
-      sign.textContent = 'Синий пролёт';
-      wall.append(sign);
+    for (let t = 0; t < 3; t++) {
+      const wall = document.createElement('div');
+      wall.className = `face-wall t${t}` + (vertical ? ' is-side' : '');
+      wall.style.left = `${(x / 648) * 100}%`;
+      wall.style.top = `${(y / 300) * 100}%`;
+      wall.style.width = `${(len / 648) * 100}%`;
+      wall.style.transform = `rotateZ(${angle}rad) rotateX(-90deg)`;
+      if (t === 0 && i === 12) {
+        const door = document.createElement('div');
+        door.className = 'door';
+        door.innerHTML = '<i></i><i></i><i></i>';
+        wall.append(door);
+      }
+      if (t === 1 && i === 0) {
+        const sign = document.createElement('span');
+        sign.className = 'sign';
+        sign.textContent = 'Синий пролёт';
+        wall.append(sign);
+      }
+      exterior.append(wall);
     }
-    if (i === 12) {
-      const door = document.createElement('div');
-      door.className = 'door';
-      door.innerHTML = '<i></i><i></i><i></i>';
-      wall.append(door);
-    }
-    exterior.append(wall);
   }
-
-  // --- крыша со световым фонарём над атриумом ---
   exterior.insertAdjacentHTML('beforeend', `<svg class="roofline" viewBox="0 0 648 300" preserveAspectRatio="none">
     <path class="roof-slab" d="${outline}"/>
     <path class="roof-panels" d="M41 34H251V78H41Z M400 34H505V78H400Z M432 194H591V237H432Z M60 200H240V258H60Z"/>
@@ -107,6 +105,7 @@
     <path class="roof-ribs" d="M320 97V201M244 149H396M266 112L374 186M266 186L374 112"/>
     <path class="parapet" d="M8 12H281V4H382V29H524V87H640V285H394V294H269V285H8Z"/>
     <path class="roof-edge" d="M8 12H281V4H382V29H524V87H640V87V285H394V294H269V294V285H8Z"/>
+    <path class="entrance-roof" d="M232 296H306V309H232Z"/>
     <circle cx="320" cy="149" r="4" fill="var(--accent)"/>
     <text class="roof-sign" x="324" y="249" text-anchor="middle">Синий пролёт</text>
   </svg>`);
@@ -115,6 +114,7 @@
   const select = root.querySelector('select');
   const whole = root.querySelector('#whole');
   const pause = root.querySelector('#pause');
+  const layers = [...scene.querySelectorAll('.layer')];
 
   function frameRoom(rect) {
     const zoom = rect ? (matchMedia('(max-width:650px)').matches ? 1.55 : 1.75) : 1;
@@ -126,11 +126,13 @@
   }
 
   function selectRoom(i) {
-    const layer = scene.children[floor - 1];
-    if (!layer || !layer.classList.contains('layer')) return;
+    const layer = layers[floor - 1];
+    if (!layer) return;
     layer.querySelectorAll('.unit').forEach((u, j) => u.classList.toggle('selected', j === i));
     select.value = String(i);
-    info.textContent = i < 0 ? (floor ? `${floor} этаж. Выберите павильон.` : 'Общий вид здания') : `${names[floor - 1][i]}, помещение ${floor * 100 + i + 1}`;
+    info.textContent = i < 0
+      ? (floor ? `${floor} этаж. Выберите павильон.` : 'Общий вид здания')
+      : `${names[floor - 1][i]}, помещение ${floor * 100 + i + 1}`;
     frameRoom(i < 0 ? null : plans[floor - 1][i]);
   }
 
@@ -138,14 +140,16 @@
     frameRoom();
     floor = f;
     root.dataset.floor = String(f);
-    const camera = root.querySelector('.camera');
-    if (camera) camera.style.setProperty('--depth', `${-(f - 1) * FLOOR_H}px`);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.floor) === f)));
-    [...scene.querySelectorAll('.layer')].forEach((el, i) => {
-      el.classList.toggle('above', !!f && i + 1 > f);
-      el.classList.toggle('active', i + 1 === f);
+    layers.forEach((el, i) => {
+      const n = i + 1;
+      el.classList.toggle('active', n === f);
+      el.classList.toggle('above', !!f && n > f);
+      el.classList.toggle('below', !!f && n < f);
+      el.classList.toggle('is-top', n === 3);
       el.querySelectorAll('.unit').forEach((u) => u.classList.remove('selected'));
     });
+    exterior.classList.toggle('is-faded', !!f);
     select.hidden = !f;
     select.replaceChildren(new Option('Выберите павильон', '-1'), ...(f ? names[f - 1].map((n, i) => new Option(n, String(i))) : []));
     info.textContent = f ? `${f} этаж. Выберите павильон.` : 'Общий вид здания';
