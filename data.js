@@ -1,228 +1,25 @@
-const MALL = {
-  center: {
-    name: 'ТЦ «Синий пролёт»',
-    short: 'Синий пролёт',
-    hours: 'Ежедневно с 10:00 до 22:00',
-    address: 'Улица Маячных Галерей, район Верхние Террасы',
-    email: 'info@blue-span.example',
-    leasingEmail: 'leasing@blue-span.example'
-  },
-  floors: [
-    { id: '1', name: '1 этаж', title: 'Первый этаж', tagline: 'Книги, кофе, цветы и повседневные услуги у главного входа.' },
-    { id: '2', name: '2 этаж', title: 'Второй этаж', tagline: 'Одежда, обувь, свет и электроника — всё для дома и гардероба.' },
-    { id: '3', name: '3 этаж', title: 'Третий этаж', tagline: 'Кафе, кинотеатр и магазины для детей и настольных игр.' }
-  ],
-  categories: [
-    { id: 'c0', name: 'Книги', color: '#ffb454' },
-    { id: 'c1', name: 'Кофейня', color: '#ff8a5b' },
-    { id: 'c2', name: 'Товары для дома', color: '#7ee0b8' },
-    { id: 'c3', name: 'Цветы', color: '#ff7fb0' },
-    { id: 'c4', name: 'Фотоуслуги', color: '#8fb4ff' },
-    { id: 'c5', name: 'Ателье', color: '#b69cff' },
-    { id: 'c6', name: 'Одежда', color: '#5ad1ff' },
-    { id: 'c7', name: 'Обувь', color: '#f2c14e' },
-    { id: 'c8', name: 'Освещение', color: '#ffe066' },
-    { id: 'c9', name: 'Электроника', color: '#5cf2d6' },
-    { id: 'c10', name: 'Часы и аксессуары', color: '#d8a6ff' },
-    { id: 'c11', name: 'Пиццерия', color: '#ff7a59' },
-    { id: 'c12', name: 'Кафе', color: '#ffcf66' },
-    { id: 'c13', name: 'Игрушки', color: '#ff9de2' },
-    { id: 'c14', name: 'Кинотеатр', color: '#7a8cff' },
-    { id: 'c15', name: 'Настольные игры', color: '#9ee37d' },
-    { id: 'c16', name: 'Десерты', color: '#ffa8c7' }
-  ],
-  shops: [
-    { id: '101', name: 'Бумажный карман', category: 'c0', floor: '1', room: '101', hours: '10:00–21:00',
-      text: 'Книжный магазин с полкой новинок, детской литературой и читальным уголком у окна.',
-      tags: ['книги', 'книжный', 'чтение', 'литература', 'новинки'] },
-    { id: '102', name: 'Пенка и крошка', category: 'c1', floor: '1', room: '102', hours: '10:00–21:00',
-      text: 'Кофе на вынос, свежая выпечка каждое утро и сезонные напитки.',
-      tags: ['кофе', 'кофейня', 'выпечка', 'напитки', 'завтрак'] },
-    { id: '103', name: 'Мята и лён', category: 'c2', floor: '1', room: '103', hours: '10:00–21:00',
-      text: 'Текстиль, посуда и небольшие вещи для уютного дома.',
-      tags: ['дом', 'текстиль', 'посуда', 'интерьер', 'декор'] },
-    { id: '104', name: 'Цветочная полка', category: 'c3', floor: '1', room: '104', hours: '10:00–21:00',
-      text: 'Свежие букеты, сезонные композиции и комнатные растения.',
-      tags: ['цветы', 'букеты', 'растения', 'подарки'] },
-    { id: '105', name: 'Тихий объектив', category: 'c4', floor: '1', room: '105', hours: '10:00–21:00',
-      text: 'Печать фотографий, плёнка и портреты в небольшой студии.',
-      tags: ['фото', 'фотография', 'печать', 'плёнка', 'портрет'] },
-    { id: '106', name: 'Ровный шов', category: 'c5', floor: '1', room: '106', hours: '10:00–21:00',
-      text: 'Ремонт и подгонка одежды по фигуре, замена молний и подгиб.',
-      tags: ['ателье', 'ремонт', 'одежда', 'шитьё', 'подгонка'] },
-
-    { id: '201', name: 'Городской шов', category: 'c6', floor: '2', room: '201', hours: '10:00–21:00',
-      text: 'Городская одежда спокойных цветов и честных силуэтов.',
-      tags: ['одежда', 'гардероб', 'куртки', 'рубашки', 'платья'] },
-    { id: '202', name: 'Лёгкий шаг', category: 'c7', floor: '2', room: '202', hours: '10:00–21:00',
-      text: 'Кроссовки, ботинки и домашняя обувь на каждый день.',
-      tags: ['обувь', 'кроссовки', 'ботинки', 'туфли'] },
-    { id: '203', name: 'Угол света', category: 'c8', floor: '2', room: '203', hours: '10:00–21:00',
-      text: 'Лампы, абажуры и свет для всех комнат — от прихожей до кабинета.',
-      tags: ['свет', 'освещение', 'лампы', 'люстры', 'абажуры'] },
-    { id: '204', name: 'Северная нить', category: 'c6', floor: '2', room: '204', hours: '10:00–21:00',
-      text: 'Вязаный трикотаж, тёплые свитеры и базовый гардероб.',
-      tags: ['одежда', 'трикотаж', 'свитеры', 'гардероб', 'вязаное'] },
-    { id: '205', name: 'Полка звука', category: 'c9', floor: '2', room: '205', hours: '10:00–21:00',
-      text: 'Наушники, колонки и аксессуары к гаджетам.',
-      tags: ['электроника', 'техника', 'наушники', 'колонки', 'гаджеты'] },
-    { id: '206', name: 'Берег часов', category: 'c10', floor: '2', room: '206', hours: '10:00–21:00',
-      text: 'Часы, ремни и небольшие украшения на каждый день.',
-      tags: ['часы', 'аксессуары', 'ремень', 'украшения', 'подарки'] },
-
-    { id: '301', name: 'Тесто и дым', category: 'c11', floor: '3', room: '301', hours: '10:00–21:00',
-      text: 'Пицца на тонком тесте из дровяной печи, можно взять с собой.',
-      tags: ['пицца', 'пиццерия', 'еда', 'обед', 'ужин'] },
-    { id: '302', name: 'Суп и ложка', category: 'c12', floor: '3', room: '302', hours: '10:00–21:00',
-      text: 'Домашние супы, салаты и комплексные обеды по будням.',
-      tags: ['кафе', 'суп', 'обед', 'еда', 'салаты'] },
-    { id: '303', name: 'Маленький космос', category: 'c13', floor: '3', room: '303', hours: '10:00–21:00',
-      text: 'Конструкторы, куклы и подарки для детей разных возрастов.',
-      tags: ['игрушки', 'дети', 'конструктор', 'куклы', 'подарки'] },
-    { id: '304', name: 'Белый экран', category: 'c14', floor: '3', room: '304', hours: '12:00–22:00',
-      text: 'Три зала, премьеры недели и утренние детские сеансы.',
-      tags: ['кино', 'кинотеатр', 'фильмы', 'сеансы', 'попкорн'] },
-    { id: '305', name: 'Круг игры', category: 'c15', floor: '3', room: '305', hours: '10:00–21:00',
-      text: 'Настольные игры, пазлы и открытая игротека по выходным.',
-      tags: ['настольные игры', 'настолки', 'пазлы', 'игры', 'игротека'] },
-    { id: '306', name: 'Яблочная пауза', category: 'c16', floor: '3', room: '306', hours: '10:00–21:00',
-      text: 'Печёные яблоки, торты и мороженое собственного приготовления.',
-      tags: ['десерты', 'сладости', 'торты', 'мороженое', 'выпечка'] }
-  ],
-  events: [
-    { id: 'e1', period: ['today'], day: 'Сегодня', time: '18:30', tag: 'Дегустация',
-      title: 'Дегустация кофе', place: 'Кофейня «Пенка и крошка», 1 этаж',
-      text: 'Три сорта зерна, разбор заваривания и маленькие порции для всех гостей.' },
-    { id: 'e2', period: ['today'], day: 'Сегодня', time: '19:00', tag: 'Кинопоказ',
-      title: 'Короткий метр', place: 'Кинотеатр «Белый экран», 3 этаж',
-      text: 'Сборник короткометражек молодых режиссёров, после показа — разговор со зрителями.' },
-    { id: 'e3', period: ['weekend'], day: 'Суббота', time: '14:00', tag: 'Мастер-класс',
-      title: 'Мастерская открыток', place: 'Атриум, 1 этаж',
-      text: 'Бумагу и конверты выдают на месте, готовую открытку можно забрать с собой.' },
-    { id: 'e4', period: ['weekend'], day: 'Воскресенье', time: '16:00', tag: 'Чтение',
-      title: 'Чтение вслух', place: 'Книжный уголок, 2 этаж',
-      text: 'Вход свободный, мест 20. Читаем короткие рассказы и обсуждаем прочитанное.' },
-    { id: 'e5', period: ['weekend'], day: 'Пятница', time: '18:00', tag: 'Игротека',
-      title: 'Настольный вечер', place: '«Круг игры», 3 этаж',
-      text: 'Ведущий объяснит правила и соберёт столы для новичков и опытных игроков.' }
-  ],
-  offers: [
-    { id: 'o1', shopId: '101', title: 'Закладка в подарок', until: 'по воскресеньям',
-      text: 'Закладка при покупке двух книг. Одна закладка на чек, пока есть в наличии.',
-      terms: 'Действует в «Бумажном кармане», 1 этаж, помещение 101.' },
-    { id: 'o2', shopId: '102', title: 'Кофе и выпечка за 290 ₽', until: 'по пятницам до 12:00',
-      text: 'Набор из кофе и выпечки по утрам пятницы.',
-      terms: 'Действует только в кофейне «Пенка и крошка», 1 этаж, помещение 102.' },
-    { id: 'o3', shopId: '303', title: 'Вторая игрушка в подарок', until: 'до конца месяца',
-      text: 'При покупке от 3000 ₽ — вторая игрушка из подборки до 700 ₽ в подарок.',
-      terms: 'Действует в «Маленьком космосе», 3 этаж, помещение 303.' },
-    { id: 'o4', shopId: '306', title: 'Десерт дня −20%', until: 'после 18:00',
-      text: 'Скидка на один десерт дня при заказе напитка.',
-      terms: 'Действует в «Яблочной паузе», 3 этаж, помещение 306.' }
-  ],
-  services: [
-    { name: 'Стойка информации', floor: '1 этаж', note: 'рядом с главным входом' },
-    { name: 'Комната матери и ребёнка', floor: '2 этаж', note: 'рядом с атриумом' },
-    { name: 'Банкомат', floor: '1 этаж', note: 'у галереи' },
-    { name: 'Парковка', floor: 'въезд с Галерейного проезда', note: 'с 09:00 до 23:00' }
-  ],
-  travel: {
-    walking: { title: 'Пешком', text: 'Главный вход со стороны площади Фонарей. От остановки — 3 минуты по прямой через площадь.' },
-    transit: { title: 'Общественным транспортом', text: 'Остановка «Площадь Фонарей». Вход со стороны площади, указатели на вход есть у перехода.' },
-    driving: { title: 'На автомобиле', text: 'Въезд на парковку со стороны Галерейного проезда. Парковка с 09:00 до 23:00. Первый час без оплаты, далее 150 ₽ за час; оплата в паркомате.' }
-  },
-  leasing: {
-    formats: [
-      { title: 'Островки', area: 'до 12 м²', text: 'Точки в галерее у атриума: кофе, десерты, аксессуары и быстрые услуги.' },
-      { title: 'Магазины', area: '40–120 м²', text: 'Помещения вдоль галереи на всех трёх этажах с витринами и складской зоной.' },
-      { title: 'Кафе и кухни', area: 'от 60 м²', text: 'Форматы на третьем этаже рядом с кинотеатром и зоной отдыха.' }
-    ],
-    steps: [
-      'Расскажите о профиле, формате и желаемой площади.',
-      'Мы подберём помещение и пришлём план с условиями.',
-      'Согласуем сроки, договор и дату открытия.'
-    ]
-  }
-};
-
-(() => {
-  'use strict';
-
-  const brandMark = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06101f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-6h6v6"/></svg></span>';
-
-  // Единая шапка и подвал для всех страниц
-  const header = document.querySelector('.site-header');
-  if (header) {
-    const page = document.querySelector('main')?.dataset.page || '';
-    const nav = [
-      ['shops.html', 'Магазины', 'shops'],
-      ['events.html', 'События', 'events'],
-      ['offers.html', 'Акции', 'offers'],
-      ['visit.html', 'Как добраться', 'visit']
-    ].map(([href, label, key]) => `<a href="${href}"${key === page ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-    header.innerHTML = `<div class="wrap mast">
-      <a class="brand" href="index.html">${brandMark}${MALL.center.short}</a>
-      <nav class="mast-nav" aria-label="Основная навигация">${nav}</nav>
-      <div class="head-cta"><a class="button small ghost" href="lease.html"${page === 'lease' ? ' aria-current="page"' : ''}>Аренда помещений</a></div>
-    </div>`;
-  }
-
-  const footer = document.querySelector('.site-footer');
-  if (footer) {
-    footer.innerHTML = `<div class="wrap">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a class="brand" href="index.html">${brandMark}${MALL.center.short}</a>
-          <p>${MALL.center.hours}</p>
-          <p>${MALL.center.address}</p>
-        </div>
-        <div>
-          <h2>Посетителям</h2>
-          <a href="shops.html">Магазины и этажи</a>
-          <a href="index.html#map">Карта трёх этажей</a>
-          <a href="events.html">События</a>
-          <a href="offers.html">Акции</a>
-        </div>
-        <div>
-          <h2>Полезное</h2>
-          <a href="visit.html">Как добраться</a>
-          <a href="visit.html#parking">Парковка</a>
-          <a href="lease.html">Аренда помещений</a>
-        </div>
-        <div>
-          <h2>Связь</h2>
-          <p><a href="mailto:${MALL.center.email}">${MALL.center.email}</a></p>
-          <p>Стойка информации — 1 этаж</p>
-          <p>Ежедневно с 10:00 до 22:00</p>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <span>© ${new Date().getFullYear()} ТЦ «Синий пролёт»</span>
-        <span>Улица Маячных Галерей · район Верхние Террасы</span>
-      </div>
-    </div>`;
-  }
-
-  // Плавное появление блоков при прокрутке
-  const reveals = document.querySelectorAll('.reveal');
-  if (reveals.length) {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      reveals.forEach((el) => el.classList.add('in'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        }
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      reveals.forEach((el) => io.observe(el));
-    }
-  }
-
-  // Кнопка «наверх» в шапке при прокрутке: лёгкая тень
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+const MALL=(()=>{
+const groups=[
+[['Бумажный карман','Книги'],['Пенка и крошка','Кофейня'],['Мята и лён','Товары для дома'],['Цветочная полка','Цветы'],['Тихий объектив','Фотоуслуги'],['Ровный шов','Ателье']],
+[['Городской шов','Одежда'],['Лёгкий шаг','Обувь'],['Угол света','Освещение'],['Северная нить','Одежда'],['Полка звука','Электроника'],['Берег часов','Часы и аксессуары']],
+[['Тесто и дым','Пиццерия'],['Суп и ложка','Кафе'],['Маленький космос','Игрушки'],['Белый экран','Кинотеатр'],['Круг игры','Настольные игры'],['Яблочная пауза','Десерты']]];
+const categories=[...new Set(groups.flat().map(x=>x[1]))].map((name,i)=>({id:'c'+i,name}));
+return {center:{name:'ТЦ «Синий пролёт»',hours:'Ежедневно с 10:00 до 22:00',address:'Улица Маячных Галерей, район Верхние Террасы'},floors:groups.map((_,i)=>({id:String(i+1),name:(i+1)+' этаж'})),categories,shops:groups.flatMap((rows,i)=>rows.map(([name,cat],j)=>{const room=(i+1)*100+j+1;return {id:String(room),name,category:categories.find(c=>c.name===cat).id,floor:String(i+1),room:String(room),hours:cat==='Кинотеатр'?'12:00–22:00':'10:00–21:00',tags:[]}})),events:[],offers:[],venues:[],services:[],contacts:{},travel:{},leasing:{}};
+})();
+(()=>{'use strict';
+const main=document.querySelector('main'), page=main?.dataset.page;
+const node=(tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;return el};
+const link=(text,href)=>{const a=node('a',text);a.href=href;return a};
+if(!document.querySelector('link[href="showcase.css"]')){const sheet=node('link');sheet.rel='stylesheet';sheet.href='showcase.css';document.head.append(sheet)}
+const brand=document.querySelector('.mast .brand');if(brand)brand.textContent='Синий пролёт';
+if(page!=='index')document.title=document.title.split(' | ')[0]+' | '+MALL.center.name;
+const foot=document.querySelector('footer');if(foot){foot.classList.add('showcase-footer');const grid=node('div');grid.className='wrap showcase-foot';const group=(title,...children)=>{const div=node('div');div.append(node('h2',title),...children);grid.append(div)};
+group('Синий пролёт',node('p',MALL.center.hours));group('Посетителям',link('Магазины','shops.html'),link('Карта этажей','index.html#map'),link('Как добраться','visit.html'));group('Связь и аренда',node('p','info@blue-span.example'),link('Аренда помещений','lease.html'));foot.replaceChildren(grid)}
+const section=(title,...text)=>{const s=node('section');s.append(node('h2',title),...text.map(x=>node('p',x)));return s};
+if(page==='events'){main.replaceChildren(node('h1','События'),section('Суббота, 14:00','Мастерская открыток. Атриум, 1 этаж. Бумагу и конверты выдают на месте.'),section('Воскресенье, 16:00','Чтение вслух. Книжный уголок, 2 этаж. Вход свободный, мест 20.'))}
+if(page==='offers'){main.replaceChildren(node('h1','Акции'),section('Бумажный карман','Закладка при покупке двух книг по воскресеньям. Одна закладка на чек, пока есть в наличии.'),section('Пенка и крошка','Кофе и выпечка за 290 ₽ по пятницам до 12:00. Набор действует только в кофейне.'))}
+if(page==='visit'){main.replaceChildren(node('h1','Как добраться и контакты'),node('p',MALL.center.address),node('p',MALL.center.hours));for(const [id,title,copy] of [['walking','Пешком','Главный вход со стороны площади Фонарей.'],['transit','Общественным транспортом','Остановка «Площадь Фонарей». Вход со стороны площади.'],['driving','На автомобиле','Въезд на парковку со стороны Галерейного проезда. Парковка с 09:00 до 23:00. Первый час без оплаты, далее 150 ₽ за час; оплата в паркомате.']]){const s=section(title,copy);s.id=id;main.append(s)}main.append(section('Контакты посетителей','Стойка информации на 1 этаже, рядом с главным входом.','Доступный вход со стороны площади. Почта: info@blue-span.example.'))}
+if(page==='lease')main.replaceChildren(node('h1','Аренда помещений'),section('Форматы','Островки, магазины и помещения для кафе.','В обращении укажите профиль, формат и желаемую площадь. Почта: leasing@blue-span.example.'));
+if(page==='shops')main.addEventListener('click',()=>{});
+const toggle=document.getElementById('model-toggle'), stage=document.querySelector('.model-stage');if(toggle&&stage){const mq=matchMedia('(prefers-reduced-motion: reduce)');let paused=false;const sync=()=>{stage.classList.toggle('can-spin',!mq.matches);stage.classList.toggle('paused',paused);toggle.hidden=mq.matches;toggle.textContent=paused?'Продолжить вращение':'Приостановить вращение'};toggle.addEventListener('click',()=>{paused=!paused;sync()});mq.addEventListener('change',sync);sync()}
 })();
