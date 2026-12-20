@@ -1,2 +1,28 @@
 <!doctype html>
-<html lang="ru" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-type" content="place"><meta name="site-kind" content="place"><meta name="description" content="Синий пролёт — торговый центр: каталог магазинов, карта этажей и афиша."><title>ТЦ «Синий пролёт»</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="preview/layout.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;750&display=swap"><link rel="stylesheet" href="mall-map.css"><script defer src="data.js"></script><script defer src="mall-map.js"></script></head><body><a class="skip" href="#main">К содержанию</a><header><div class="wrap mast"><a class="brand" href="index.html">Синий пролёт</a><nav aria-label="Основная навигация"><a href="shops.html">Магазины и этажи</a><a href="events.html">События</a><a href="offers.html">Акции</a><a href="visit.html">Как добраться</a></nav></div></header><main class="wrap" id="main" data-page="index"><section class="hero"><div><h1>ТЦ «Синий пролёт»</h1><p class="lead">Найдите магазин и узнайте, на каком он этаже.</p><form class="search" action="shops.html"><label>Название магазина или категория<input type="search" name="q"></label><button>Найти магазин</button></form><p>Ежедневно с 10:00 до 22:00</p></div><nav class="board" aria-label="Справочник посетителя"><p>Справочник посетителя</p><a href="#map">Карта трёх этажей</a><a href="visit.html">Входы и парковка</a><a href="events.html">Афиша центра</a></nav></section><section class="route"><h2>Как добраться</h2><p>Улица Маячных Галерей, район Верхние Террасы.</p><nav class="route-links" aria-label="Способ поездки"><a href="visit.html#walking">Пешком</a><a href="visit.html#transit">Общественным транспортом</a><a href="visit.html#driving">На автомобиле</a></nav></section><section class="directory"><h2>Магазины и этажи</h2><div><p>Три этажа и 18 точек: от книжного магазина до кинотеатра.</p><a href="shops.html">Открыть каталог</a></div></section><section id="map" aria-labelledby="map-title"><h2 id="map-title">Карта этажей</h2><div id="mall-map" data-floor="0"><form id="find"><label for="query">Название магазина или категория</label><div class="searchline"><input id="query" name="q" type="search"><button>Найти магазин</button></div><ul id="matches" aria-label="Результаты поиска" hidden></ul><p id="status" role="status"></p></form><div class="layout"><nav class="controls" aria-label="Этажи"><button data-floor="1">1 этаж</button><button data-floor="2">2 этаж</button><button data-floor="3">3 этаж</button><button data-floor="0">Сбросить этаж</button><button type="button" id="pause" aria-pressed="false">Пауза вращения</button></nav><div><div class="stage"><div class="yaw"><div class="building-shadow" aria-hidden="true"></div><div class="camera"><div class="scene"></div></div></div></div><div class="details"><select aria-label="Павильон" hidden></select><output aria-live="polite"></output><button type="button" id="whole" hidden>Показать весь этаж</button></div></div></div><noscript>Для просмотра планов включите JavaScript.</noscript></div></section><section class="dates"><h2>Ближайшие события</h2><div><p>В субботу в 14:00 — мастерская открыток в атриуме.</p><a href="events.html">Посмотреть афишу</a></div></section><section class="offers"><h2>Акции</h2><div><p>Закладка при покупке двух книг в «Бумажном кармане».</p><a href="offers.html">Прочитать условия</a></div></section><section class="services"><h2>Услуги в центре</h2><ul><li>Стойка информации — 1 этаж</li><li>Комната матери и ребёнка — 2 этаж</li></ul></section><section class="lease"><h2>Аренда помещений</h2><a href="lease.html">Посмотреть условия аренды</a></section></main><footer><div class="wrap foot"><span>Синий пролёт</span><a href="visit.html">Как добраться и контакты</a><a href="lease.html">Аренда помещений</a></div></footer></body></html>
+<html lang="ru" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="place">
+<meta name="description" content="Синий пролёт — торговый центр: каталог магазинов, интерактивная 3D-карта трёх этажей, события, акции и аренда помещений.">
+<title>ТЦ «Синий пролёт» — магазины, карта этажей и афиша</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237aa7ff'/%3E%3Cstop offset='1' stop-color='%239d7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M15 47V27l17-10 17 10v20M26 47V35h12v12' fill='none' stroke='%2306101f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="mall-map.css">
+<script defer src="data.js"></script>
+<script defer src="mall-map.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header"><div class="wrap mast"><a class="brand" href="index.html">Синий пролёт</a></div></header>
+<main id="main" data-page="index">
+
+</main>
+<footer class="site-footer"><div class="wrap"><p>ТЦ «Синий пролёт»</p></div></footer>
+</body>
+</html>
