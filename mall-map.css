@@ -1,54 +1,84 @@
-/* hallmark v2.0.0 · theme: project palette (--paper/--ink/--accent/--line) · scope: 3D building only · critique: existing plan layers, search and controls untouched; glass tint stays inside the site's blue-grey ramp */
+/* Интерактивный 3D-макет здания ТЦ «Синий пролёт»: реалистичный объём, этажи, плавный переход */
 #mall-map{
   color-scheme:light dark;
   --paper:#edf0f4;--panel:#fff;--ink:#121e2e;--accent:#1247c5;--on:#fff;--line:#8397b3;
   --unit:#dbe5f1;--hall:#abbdd5;--sel:#1247c5;--sel-text:#fff;
-  --glass:#b9cbe6;--glass-hi:#e6efff;--glass-lo:#7f9cc4;--frame:#1247c5;
-  --roof:#cfdaea;--roof-2:#e9eff8;--roof-line:#5f7fa8;--sign:#121e2e;--sign-text:#fff;
+  --glass:#9fb8da;--glass-hi:#dbe7f8;--glass-lo:#6f8db6;--frame:#4f6f9b;
+  --sky-1:#e8edf4;--sky-2:#f7f9fc;--ground:#dde3ea;--ground-2:#c9d2dd;
+  --slab:#fff;--slab-edge:#6f8db6;--slab-side:#c3cfdd;
+  --roof:#b7c5d8;--roof-2:#ccd7e5;--roof-line:#5f7fa8;--sign:#121e2e;--sign-text:#fff;
   --font:Unbounded,system-ui,sans-serif;--display:Unbounded,var(--font);
+  --fh:32px;
 }
 @media(prefers-color-scheme:dark){
   #mall-map{
     --paper:#101827;--panel:#19253a;--ink:#f2f6ff;--accent:#a9c5ff;--on:#11203a;--line:#69829f;
     --unit:#2d4767;--hall:#586f93;--sel:#a9c5ff;--sel-text:#11203a;
-    --glass:#2b4468;--glass-hi:#7ea3d6;--glass-lo:#16243c;--frame:#a9c5ff;
+    --glass:#2e4a70;--glass-hi:#8db3e4;--glass-lo:#16243c;--frame:#7f9dca;
+    --sky-1:#0c1322;--sky-2:#16233a;--ground:#131e33;--ground-2:#0d1628;
+    --slab:#19253a;--slab-edge:#7f9dca;--slab-side:#0e1829;
     --roof:#22344f;--roof-2:#2f4566;--roof-line:#7f9dca;--sign:#0d1626;--sign-text:#f2f6ff;
   }
 }
 #mall-map *{box-sizing:border-box}
-#mall-map{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--font);padding:clamp(12px,3vw,32px)}
+#mall-map{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--font)}
 #mall-map h2{font:750 clamp(1.7rem,5vw,3rem)/1.15 var(--display);overflow-wrap:break-word}
 #mall-map a{color:var(--accent)}
-#mall-map .layout{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem}
-#mall-map .controls{display:flex;flex-direction:column;gap:.45rem;align-self:start}
-#mall-map .controls button,#mall-map select{min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:.45rem .7rem}
+#mall-map .layout{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:clamp(1rem,2.5vw,1.75rem)}
+#mall-map .controls{display:flex;flex-direction:column;gap:var(--space-2,.5rem);align-self:start}
+#mall-map .controls button,#mall-map select{min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:.55rem .85rem}
 #mall-map button{cursor:pointer}
 #mall-map button[aria-pressed=true]{background:var(--accent);color:var(--on)}
 #mall-map :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* сцена и слои */
-#mall-map .stage{overflow:clip;display:grid;place-items:center;min-height:clamp(240px,45vw,520px);background:var(--panel);perspective:1150px}
-#mall-map .yaw,#mall-map .camera,#mall-map .scene,#mall-map .layer,#mall-map .exterior,#mall-map .face-wall{transform-style:preserve-3d}
-#mall-map .yaw{position:relative;width:88%;max-width:648px;animation:none;transform:rotateX(32deg) rotateZ(-24deg)}
-#mall-map:not([data-floor="0"]) .yaw{transform:none}
-#mall-map .camera{transform:scale(.8);transition:transform 670ms cubic-bezier(.22,.7,.25,1)}
-#mall-map:not([data-floor="0"]) .camera{transform:translateZ(var(--depth))}
-#mall-map .scene{display:grid;transform:translate(var(--pan-x,0%),var(--pan-y,0%)) scale(var(--zoom,1));transition:transform 620ms cubic-bezier(.22,.7,.25,1)}
+#mall-map .stage{
+  position:relative;overflow:clip;display:grid;place-items:center;
+  min-height:clamp(300px,48vw,560px);
+  background:
+    radial-gradient(120% 90% at 50% 12%,var(--sky-2) 0%,var(--sky-1) 58%,var(--ground) 100%);
+  border:1px solid var(--line);
+  perspective:1400px;perspective-origin:50% 40%;
+}
+#mall-map .stage::after{
+  content:'';position:absolute;left:8%;right:8%;bottom:6%;height:9%;z-index:0;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--ink) 28%,transparent),transparent 72%);
+  filter:blur(10px);opacity:.55;
+}
+#mall-map .yaw,#mall-map .camera,#mall-map .scene,#mall-map .layer,#mall-map .exterior,#mall-map .face-wall,#mall-map .slab,#mall-map .roof-plate{transform-style:preserve-3d}
+#mall-map .yaw{position:relative;z-index:1;width:86%;max-width:648px;animation:none;transform:rotateX(58deg) rotateZ(-32deg);
+  transition:transform 900ms cubic-bezier(.22,.7,.25,1)}
+#mall-map .camera{transform:translateZ(0) scale(.82);transition:transform 900ms cubic-bezier(.22,.7,.25,1)}
+#mall-map .scene{display:grid;transform:translate(var(--pan-x,0%),var(--pan-y,0%)) scale(var(--zoom,1));transition:transform 700ms cubic-bezier(.22,.7,.25,1)}
 #mall-map .camera,#mall-map .scene{will-change:transform}
-#mall-map .layer{grid-area:1/1;transform:translateZ(var(--z));transition:opacity 350ms;pointer-events:none}
+
+/* общий вид: изометрия: здание стоит на земле */
+#mall-map[data-floor="0"] .yaw{animation:mall-sway 16s cubic-bezier(.45,0,.55,1) infinite}
+#mall-map[data-floor="0"].paused .yaw{animation-play-state:paused}
+@keyframes mall-sway{
+  0%,100%{transform:rotateX(58deg) rotateZ(-32deg)}
+  50%{transform:rotateX(58deg) rotateZ(-58deg)}
+}
+
+/* слои этажей: в изометрии планы стоят друг над другом */
+#mall-map .layer{grid-area:1/1;transform:translateZ(var(--z,0px));transition:transform 800ms cubic-bezier(.22,.7,.25,1),opacity 450ms ease;pointer-events:none}
 #mall-map .layer svg{display:block;width:100%;height:auto;overflow:visible}
 #mall-map .layer.active .unit{pointer-events:auto;cursor:pointer}
-#mall-map .layer.above{opacity:0}
-#mall-map .building-shadow{position:absolute;inset:9% 1%;pointer-events:none;border-radius:22%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--ink) 62%,transparent),color-mix(in srgb,var(--ink) 33%,transparent) 48%,transparent 77%);filter:blur(16px);transform:translate3d(10px,26px,-96px);opacity:0;transition:opacity 360ms ease}
-#mall-map[data-floor="0"] .building-shadow{opacity:1}
+#mall-map .layer.above{opacity:0;transform:translateZ(calc(var(--z,0px) + 26px))}
+#mall-map .layer.below{opacity:0;transform:translateZ(calc(var(--z,0px) - 26px))}
 
-/* планы этажей: те же слои, павильоны в цветах категорий */
-#mall-map .shell{fill:var(--paper);stroke:var(--accent);stroke-width:3}
-#mall-map .hall{stroke:var(--hall);stroke-width:20}
+/* переход к этажу: камера становится строго сверху, план ровный */
+#mall-map:not([data-floor="0"]) .yaw{transform:rotateX(0deg) rotateZ(0deg);animation:none}
+#mall-map:not([data-floor="0"]) .camera{transform:translateZ(110px) scale(.98)}
+#mall-map:not([data-floor="0"]) .stage::after{opacity:.3}
+
+/* планы этажей */
+#mall-map .shell{fill:var(--slab);stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 18px 22px rgba(10,20,40,.22))}
+#mall-map .hall{stroke:var(--hall);stroke-width:20;stroke-linecap:round}
 #mall-map .atrium{fill:var(--panel);stroke:var(--line);stroke-dasharray:4 3}
-#mall-map .atrium-core{fill:color-mix(in srgb,var(--accent) 26%,transparent);stroke:var(--accent);stroke-width:2}
+#mall-map .atrium-core{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
 #mall-map .atrium-bridge{fill:none;stroke:var(--line);stroke-width:1.6}
-#mall-map .unit rect{fill:color-mix(in srgb,var(--u,var(--unit)) 26%,var(--panel));stroke:color-mix(in srgb,var(--u,var(--unit)) 60%,var(--line));stroke-width:2;transition:fill 180ms ease,stroke 180ms ease}
+#mall-map .unit rect{fill:color-mix(in srgb,var(--u,var(--unit)) 24%,var(--slab));stroke:color-mix(in srgb,var(--u,var(--unit)) 55%,var(--line));stroke-width:2;transition:fill 180ms ease,stroke 180ms ease}
 #mall-map .unit .glow{fill:none;stroke:var(--u,var(--accent));stroke-width:3;opacity:0;transition:opacity 180ms ease}
 #mall-map .unit text,#mall-map .layer text{fill:var(--ink);font:700 19px var(--font);pointer-events:none;dominant-baseline:middle}
 #mall-map .layer svg text{font-family:var(--font);font-style:normal;font-weight:500;font-size:16px}
@@ -59,27 +89,35 @@
 #mall-map .unit.selected rect{fill:var(--sel);stroke:var(--sel);stroke-width:3}
 #mall-map .unit.selected .glow{opacity:1}
 #mall-map .unit.selected text{fill:var(--sel-text)}
-#mall-map[data-floor="0"] .layer:not(:nth-child(3)) svg text{visibility:hidden}
-#mall-map[data-floor="0"] .layer:nth-child(3) svg text{fill:var(--ink)}
+#mall-map[data-floor="0"] .layer:not(.is-top) svg text{visibility:hidden}
 
-/* здание снаружи: стеклянный корпус в три этажа, вывеска, вход, крыша со световым фонарём */
-#mall-map .exterior{grid-area:1/1;position:relative;pointer-events:none;display:none}
+/* здание снаружи: цоколь, стены со стеклом, вход, крыша */
+#mall-map .exterior{grid-area:1/1;position:relative;pointer-events:none;display:none;transform:translateZ(var(--ex-z,0px));transition:transform 800ms cubic-bezier(.22,.7,.25,1),opacity 450ms ease}
 #mall-map[data-floor="0"] .exterior{display:block}
+#mall-map:not([data-floor="0"]) .exterior{display:block;opacity:.35}
+#mall-map:not([data-floor="0"]) .exterior .roofline{display:none}
+#mall-map .exterior.is-faded{opacity:.34}
+
 #mall-map .face-wall{
-  position:absolute;transform-origin:0 0;
+  position:absolute;transform-origin:0 0;height:var(--fh);
   background:
-    repeating-linear-gradient(to right,transparent 0 15px,color-mix(in srgb,var(--glass-hi) 55%,transparent) 15px 17px),
-    repeating-linear-gradient(to bottom,transparent 0 22px,color-mix(in srgb,var(--frame) 55%,transparent) 22px 25px),
-    linear-gradient(to bottom,var(--glass-hi) 0%,var(--glass) 48%,var(--glass-lo) 100%);
-  border:1px solid color-mix(in srgb,var(--frame) 62%,var(--line));
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    repeating-linear-gradient(to right,transparent 0 17px,color-mix(in srgb,var(--glass-hi) 48%,transparent) 17px 19px),
+    repeating-linear-gradient(to bottom,transparent 0 15px,color-mix(in srgb,var(--frame) 50%,transparent) 15px 17px),
+    linear-gradient(to bottom,var(--glass-hi) 0%,var(--glass) 42%,var(--glass-lo) 100%);
+  border:1px solid color-mix(in srgb,var(--frame) 68%,var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
 }
-#mall-map .face-wall.side{filter:brightness(.86)}
-#mall-map .face-wall .sign{color:var(--sign-text);background:var(--sign);border:1px solid color-mix(in srgb,var(--frame) 65%,transparent);font:600 clamp(8px,1.2vw,15px) var(--font);padding:3px 9px;margin-top:14px;letter-spacing:-.01em}
-#mall-map .face-wall .door{position:absolute;left:50%;bottom:0;width:64px;height:30px;transform:translateX(-50%);display:flex;justify-content:center;gap:3px;padding:3px 3px 0}
-#mall-map .face-wall .door i{flex:1;background:linear-gradient(to bottom,var(--glass-hi),color-mix(in srgb,var(--glass) 70%,var(--panel)));border:1px solid color-mix(in srgb,var(--frame) 70%,transparent);border-bottom:0;border-radius:3px 3px 0 0}
-#mall-map .roofline{position:absolute;inset:0;transform:translateZ(132px);height:100%;width:100%;display:block}
-#mall-map .roofline .roof-slab{fill:var(--roof);stroke:var(--roof-line);stroke-width:2}
+#mall-map .face-wall.is-side{filter:brightness(.84)}
+#mall-map .face-wall.t0{bottom:0;transform:none}
+#mall-map .face-wall.t1{bottom:calc(var(--fh) * 1);transform:none}
+#mall-map .face-wall.t2{bottom:calc(var(--fh) * 2);transform:none}
+#mall-map .face-wall.t0{background:linear-gradient(to bottom,color-mix(in srgb,var(--glass) 85%,var(--frame)) 0%,color-mix(in srgb,var(--frame) 55%,var(--ink)) 100%)}
+#mall-map .face-wall.t0 .door{position:absolute;left:50%;bottom:0;width:62px;height:28px;transform:translateX(-50%);display:flex;justify-content:center;gap:3px;padding:3px 3px 0}
+#mall-map .face-wall.t0 .door i{flex:1;background:linear-gradient(to bottom,var(--glass-hi),color-mix(in srgb,var(--glass) 60%,var(--panel)));border:1px solid color-mix(in srgb,var(--frame) 70%,transparent);border-bottom:0;border-radius:3px 3px 0 0}
+#mall-map .face-wall .sign{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;color:var(--sign-text);background:var(--sign);border:1px solid color-mix(in srgb,var(--frame) 65%,transparent);font:600 clamp(8px,1.2vw,14px) var(--font);padding:2px 8px;letter-spacing:-.01em}
+
+#mall-map .roofline{position:absolute;inset:0;transform:translateZ(calc(var(--fh) * 3 + 6px));height:100%;width:100%;display:block}
+#mall-map .roofline .roof-slab{fill:var(--roof);stroke:var(--frame);stroke-width:2.5}
 #mall-map .roofline .roof-panels{fill:var(--roof-2);stroke:color-mix(in srgb,var(--roof-line) 45%,transparent);stroke-width:1}
 #mall-map .roofline .roof-ribs{fill:none;stroke:color-mix(in srgb,var(--roof-line) 62%,transparent);stroke-width:1.4;stroke-linecap:round}
 #mall-map .roofline .parapet{fill:none;stroke:color-mix(in srgb,var(--roof-line) 70%,transparent);stroke-width:5;stroke-linejoin:round}
@@ -87,50 +125,32 @@
 #mall-map .roofline .skylight{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
 #mall-map .roofline .skylight-ring{fill:none;stroke:var(--roof-line);stroke-width:1.4}
 #mall-map .roofline .roof-sign{font:700 15px var(--display);fill:var(--ink);letter-spacing:-.03em}
+#mall-map .roofline .entrance-roof{fill:var(--slab);stroke:var(--frame);stroke-width:1.6}
 
 /* поиск и детали */
-#mall-map #find{margin-block:1.25rem}
-#mall-map .searchline{display:flex;flex-wrap:wrap;gap:.5rem}
-#mall-map .searchline input,#mall-map .searchline button,#mall-map #matches button{min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:.45rem .7rem}
+#mall-map #find{display:grid;gap:var(--space-2,.5rem);margin:0 0 var(--space-5,1.25rem)}
+#mall-map .searchline{display:flex;flex-wrap:wrap;gap:var(--space-3,.75rem);align-items:center}
+#mall-map .searchline input,#mall-map .searchline button,#mall-map #matches button{min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:.55rem .85rem}
 #mall-map .searchline input{flex:1 1 12rem;min-width:0}
 #mall-map .searchline button{background:var(--accent);color:var(--on)}
-#mall-map #matches{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+#mall-map #matches{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2,.5rem)}
 #mall-map #matches[hidden]{display:none}
 #mall-map #status:empty{display:none}
-#mall-map .details{display:grid;gap:.5rem;padding-block:1rem}
-#mall-map output{min-height:1.6em}
-#mall-map .details button{justify-self:start;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;padding:.45rem .7rem}
+#mall-map .details{display:grid;gap:var(--space-3,.75rem);padding-block:var(--space-5,1.25rem) 0}
+#mall-map output{min-height:1.6em;margin:0;line-height:1.45}
+#mall-map .details button{justify-self:start;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;padding:.55rem .85rem}
 #mall-map .details button[hidden]{display:none}
 #mall-map .face-wall span,#mall-map button,#mall-map input,#mall-map select,#mall-map output,#mall-map .layer text{font-family:var(--font)}
-
-/* покачивание корпуса */
-#mall-map .paused .yaw{animation-play-state:paused}
-#mall-map[data-floor="0"] .yaw{animation:mall-sway 12s infinite}
-#mall-map[data-floor="0"].paused .yaw{animation-play-state:paused}
-@keyframes mall-sway{
-  0%,50%,100%{transform:rotateX(32deg) rotateZ(-24deg);animation-timing-function:ease-in-out}
-  25%{transform:rotateX(30deg) rotateZ(8deg);animation-timing-function:ease-in-out}
-  75%{transform:rotateX(32deg) rotateZ(-56deg);animation-timing-function:ease-in-out}
-}
 
 /* адаптив и движение */
 @media(max-width:650px){
   #mall-map .layout{grid-template-columns:minmax(0,1fr)}
   #mall-map .controls{flex-direction:row;flex-wrap:wrap}
+  #mall-map .yaw{width:94%}
+  #mall-map .stage{perspective:1100px}
 }
 @media(prefers-reduced-motion:reduce){
   #mall-map .yaw,#mall-map[data-floor="0"] .yaw{animation:none}
-  #mall-map .camera,#mall-map .layer,#mall-map .scene,#mall-map .building-shadow,#mall-map .unit rect,#mall-map .unit .glow{transition:none}
+  #mall-map .camera,#mall-map .layer,#mall-map .scene,#mall-map .exterior,#mall-map .yaw,#mall-map .unit rect,#mall-map .unit .glow{transition:none}
   #mall-map #pause{display:none}
 }
-
-/* Единая шкала отступов внутри карты */
-#mall-map{padding:0}
-#mall-map #find{display:grid;gap:var(--space-2);margin:0 0 var(--space-5)}
-#mall-map .searchline{gap:var(--space-3);align-items:center}
-#mall-map .layout{gap:clamp(1rem,2.5vw,1.75rem)}
-#mall-map .controls{gap:var(--space-2)}
-#mall-map .details{padding-block:var(--space-5) 0;gap:var(--space-3)}
-#mall-map output{margin:0;line-height:1.45}
-#mall-map .searchline input,#mall-map .searchline button,#mall-map #matches button,#mall-map .controls button,#mall-map select{padding:.55rem .85rem}
-#mall-map .stage{border:1px solid var(--line)}
