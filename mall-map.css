@@ -81,8 +81,9 @@
 #mall-map .unit rect{fill:color-mix(in srgb,var(--u,var(--unit)) 24%,var(--slab));stroke:color-mix(in srgb,var(--u,var(--unit)) 55%,var(--line));stroke-width:2;transition:fill 180ms ease,stroke 180ms ease}
 #mall-map .unit .glow{fill:none;stroke:var(--u,var(--accent));stroke-width:3;opacity:0;transition:opacity 180ms ease}
 #mall-map .unit text,#mall-map .layer text{fill:var(--ink);font:700 19px var(--font);pointer-events:none;dominant-baseline:middle}
+#mall-map .layer .hall-label{font:600 11px var(--font);letter-spacing:.04em;fill:var(--muted)}
 #mall-map .layer svg text{font-family:var(--font);font-style:normal;font-weight:500;font-size:16px}
-#mall-map .layer svg .shop-name{font-size:10px;font-weight:600}
+#mall-map .layer svg .shop-name{font-weight:600}
 #mall-map .layer .num{font:700 16px var(--display)}
 #mall-map .unit:hover rect{stroke:var(--u,var(--accent));stroke-width:4}
 #mall-map .unit:hover .glow{opacity:.45}
@@ -124,7 +125,7 @@
 #mall-map .roofline .roof-edge{fill:none;stroke:var(--frame);stroke-width:3}
 #mall-map .roofline .skylight{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
 #mall-map .roofline .skylight-ring{fill:none;stroke:var(--roof-line);stroke-width:1.4}
-#mall-map .roofline .roof-sign{font:700 15px var(--display);fill:var(--ink);letter-spacing:-.03em}
+#mall-map .roofline .roof-sign{font:700 14px var(--display);fill:var(--ink);letter-spacing:-.03em}
 #mall-map .roofline .entrance-roof{fill:var(--slab);stroke:var(--frame);stroke-width:1.6}
 
 /* поиск и детали */
