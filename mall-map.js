@@ -41,19 +41,23 @@
       const cat = categories[(f - 1) * 6 + i] ? categories[(f - 1) * 6 + i][0] : '';
       const color = categoryColor[cat] || 'var(--unit)';
       const label = names[f - 1][i];
-      const short = label.length > 15 ? label.slice(0, 14).trim() + '…' : label;
+      // подпись подгоняется по ширине помещения, чтобы всегда влезала целиком
+      const base = 9.5;
+      const fit = Math.min(base, Math.max(6, (w - 14) / Math.max(label.length * 0.56, 1)));
+      const cx = x + w / 2;
+      const cy = y + h / 2;
       return `<g class="unit" data-i="${i}" style="--u:${color}">
         <rect class="glow" x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" rx="10"/>
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>
-        <text class="num" x="${x + w / 2}" y="${y + h / 2 - 5}" text-anchor="middle">${f * 100 + i + 1}</text>
-        <text class="shop-name" x="${x + w / 2}" y="${y + h / 2 + 13}" text-anchor="middle">${short}</text>
+        <text class="num" x="${cx}" y="${cy - 8}" text-anchor="middle">${f * 100 + i + 1}</text>
+        <text class="shop-name" x="${cx}" y="${cy + 9}" text-anchor="middle" style="font-size:${fit.toFixed(2)}px">${label}</text>
       </g>`;
     }).join('');
     layer.innerHTML = `<svg viewBox="0 0 648 300" aria-hidden="true">
       <path class="shell" d="${outline}"/>
       <path class="hall" d="M22 149H620"/>
-      <text x="38" y="144">Галерея</text>
-      <text x="542" y="125">Атриум</text>
+      <text class="hall-label" x="22" y="126" text-anchor="start">Галерея</text>
+      <text class="hall-label" x="572" y="124" text-anchor="middle">Атриум</text>
       <path class="atrium" d="M533 134H611V164H533Z"/>
       <ellipse class="atrium-core" cx="320" cy="149" rx="33" ry="17"/>
       <path class="atrium-bridge" d="M290 149H350"/>
@@ -107,7 +111,7 @@
     <path class="roof-edge" d="M8 12H281V4H382V29H524V87H640V87V285H394V294H269V294V285H8Z"/>
     <path class="entrance-roof" d="M232 296H306V309H232Z"/>
     <circle cx="320" cy="149" r="4" fill="var(--accent)"/>
-    <text class="roof-sign" x="324" y="249" text-anchor="middle">Синий пролёт</text>
+    <text class="roof-sign" x="384" y="271" text-anchor="middle">Синий пролёт</text>
   </svg>`);
 
   // --- управление ---
